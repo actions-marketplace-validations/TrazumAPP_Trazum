@@ -13,7 +13,7 @@
 # node:26-alpine, by the digest Docker Hub served for that tag on 2026-11-21.
 # A tag can be moved by whoever publishes it; a digest cannot (#874).
 # Dependabot raises the digest with the tag.
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 WORKDIR /repo
 
 # Dependency manifests first, for layer caching: a source edit must not
@@ -51,7 +51,7 @@ ARG NEXT_PUBLIC_VERCEL_SPEED_INSIGHTS=""
 RUN npm run build --workspace @trazum/core \
  && npm run build --workspace @trazum/web
 
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
 # The base's system packages, brought up to Alpine's fixed versions. On
 # 2026-11-22 the digest above, the newest for its tag, carried openssl 3.5.9-r0
 # and zlib 1.3.2-r1 with known CVEs that Alpine had already fixed (penetration
